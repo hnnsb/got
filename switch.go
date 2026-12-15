@@ -9,6 +9,8 @@ import (
 	"strings"
 )
 
+const maxMatches = 10
+
 func runSwitch(args []string) error {
 	if len(args) != 1 {
 		return fmt.Errorf("usage: got switch [<repo>/]<query>")
@@ -32,7 +34,7 @@ func runSwitch(args []string) error {
 	}
 	seen := map[string]bool{}
 	var branches []string
-	for _, r := range strings.Fields(refs) {
+	for r := range strings.FieldsSeq(refs) {
 		b := strings.TrimPrefix(strings.TrimPrefix(r, "refs/heads/"), "refs/remotes/origin/")
 		if b == "HEAD" || seen[b] {
 			continue
@@ -42,6 +44,10 @@ func runSwitch(args []string) error {
 	}
 
 	matches := fuzzy(query, branches)
+	if len(matches) > maxMatches {
+		fmt.Printf("showing top %d of %d matches, refine the query to narrow\n", maxMatches, len(matches))
+		matches = matches[:maxMatches]
+	}
 	var pick string
 	switch len(matches) {
 	case 0:

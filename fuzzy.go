@@ -22,6 +22,19 @@ func fuzzy(q string, items []string) []string {
 			hits = append(hits, hit{it, false})
 		}
 	}
+	// Scattered matches are only a fallback; they drown real hits on short queries.
+	for _, h := range hits {
+		if h.substr {
+			kept := hits[:0]
+			for _, h := range hits {
+				if h.substr {
+					kept = append(kept, h)
+				}
+			}
+			hits = kept
+			break
+		}
+	}
 	sort.Slice(hits, func(i, j int) bool {
 		a, b := hits[i], hits[j]
 		if a.substr != b.substr {
