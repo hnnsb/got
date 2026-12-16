@@ -27,6 +27,8 @@ Requires Go 1.27+ and git on your `PATH`.
 go install github.com/hnnsb/got@latest
 ```
 
+Or download a prebuilt binary (Windows, Linux, macOS; amd64 and arm64) from the [Releases](https://github.com/hnnsb/got/releases) page and put it on your `PATH`. Releases are built by GitHub Actions when a `v*` tag is pushed: `git tag v1.0.0 && git push origin v1.0.0`.
+
 Make sure `%GOPATH%\bin` (Windows) or `$GOPATH/bin` is on your `PATH`. Or build locally:
 
 ```sh
@@ -94,3 +96,11 @@ go build -o got.exe .
 - `got switch -a <query>`: switch every repo that has a matching branch
 - `got clean`: delete local branches whose remote is gone, keeping anything with unpushed commits (squash-merge safe)
 - Config files (global/project) with repo groups
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit convention and release process.
+
+## License
+
+[MIT](LICENSE)
