@@ -27,13 +27,9 @@ Requires Go 1.27+ and git on your `PATH`.
 go install github.com/hnnsb/got@latest
 ```
 
-Or download a prebuilt binary (Windows, Linux, macOS; amd64 and arm64) from the [Releases](https://github.com/hnnsb/got/releases) page and put it on your `PATH`. Releases are built by GitHub Actions when a `v*` tag is pushed: `git tag v1.0.0 && git push origin v1.0.0`.
+Or download a prebuilt binary (Windows, Linux, macOS; amd64 and arm64) from the [Releases](https://github.com/hnnsb/got/releases) page and put it on your `PATH`.
 
-Make sure `%GOPATH%\bin` (Windows) or `$GOPATH/bin` is on your `PATH`. Or build locally:
-
-```sh
-go build -o got.exe .
-```
+Make sure `%GOPATH%\bin` (Windows) or `$GOPATH/bin` is on your `PATH`. To build from source, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Usage
 
@@ -74,22 +70,6 @@ got switch api/1234      # from root: branch matching "1234" in sub-repo "api"
 - Substring matches win over scattered-character matches, which are only a fallback. Results are capped at the top 10.
 - `<repo>/` is treated as a sub-repo prefix only if that directory exists, so `feature/123` still works as a plain query.
 
-## Development
-
-```sh
-go vet ./...
-go test ./...
-go build -o got.exe .
-```
-
-| file | purpose |
-|---|---|
-| `main.go` | subcommand dispatch |
-| `repos.go` | repo discovery, `git` wrapper |
-| `pull.go` | `pull`, concurrency cap, retry, output |
-| `switch.go` | `switch`, branch listing, selection |
-| `fuzzy.go` | branch matching |
-
 ## Ideas / not yet implemented
 
 - `got status`: one line per repo (branch, dirty, ahead/behind)
@@ -99,7 +79,7 @@ go build -o got.exe .
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit convention and release process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for building, project layout, the commit convention and releasing.
 
 ## License
 

@@ -3,9 +3,18 @@
 ## Build and test
 
 ```sh
-go build -o got.exe .
+go vet ./...
 go test ./...
+go build -o got.exe .
 ```
+
+| file | purpose |
+|---|---|
+| `main.go` | subcommand dispatch |
+| `repos.go` | repo discovery, `git` wrapper |
+| `pull.go` | `pull`, concurrency cap, retry, output |
+| `switch.go` | `switch`, branch listing, selection |
+| `fuzzy.go` | branch matching |
 
 ## Commit convention
 
