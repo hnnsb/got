@@ -96,3 +96,11 @@ go build -o got.exe .
 - `got switch -a <query>`: switch every repo that has a matching branch
 - `got clean`: delete local branches whose remote is gone, keeping anything with unpushed commits (squash-merge safe)
 - Config files (global/project) with repo groups
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit convention and release process.
+
+## License
+
+[MIT](LICENSE)
