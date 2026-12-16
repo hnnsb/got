@@ -57,6 +57,16 @@ Why `--jobs`: servers often reject bursts of simultaneous SSH connections (`kex_
 
 Colors are disabled when output is piped or `NO_COLOR` is set.
 
+### `got status`
+
+One line per repo: branch, changed-file count (staged, unstaged, untracked), and commits ahead (`↑`) / behind (`↓`) the upstream. Local only, no network, so it reflects the last fetch.
+
+```
+✔ .    main          clean
+✘ api  feature/1234  2 changed  ↑1
+✔ web  main          clean  ↓3
+```
+
 ### `got switch <query>`
 
 Fuzzy-switch branches. Searches local and `origin` branches (remote-only branches get a tracking branch).
@@ -72,7 +82,6 @@ got switch api/1234      # from root: branch matching "1234" in sub-repo "api"
 
 ## Ideas / not yet implemented
 
-- `got status`: one line per repo (branch, dirty, ahead/behind)
 - `got switch -a <query>`: switch every repo that has a matching branch
 - `got clean`: delete local branches whose remote is gone, keeping anything with unpushed commits (squash-merge safe)
 - Config files (global/project) with repo groups

@@ -12,6 +12,7 @@ const usage = `got - multi-repo helper
 
 usage:
   got pull [--default]        pull root repo and all sub-repos (--default also updates the default branch)
+  got status                  one line per repo: branch, changes, ahead/behind (no network)
   got switch <query>          fuzzy switch branch in current repo
   got switch <repo>/<query>   fuzzy switch branch in sub-repo
   got version                 print version`
@@ -25,6 +26,8 @@ func main() {
 	switch os.Args[1] {
 	case "pull":
 		err = runPull(os.Args[2:])
+	case "status":
+		err = runStatus(os.Args[2:])
 	case "switch":
 		err = runSwitch(os.Args[2:])
 	case "version", "--version":
