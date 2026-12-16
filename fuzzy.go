@@ -1,13 +1,18 @@
 package main
 
 import (
+	"slices"
 	"sort"
 	"strings"
 )
 
 // fuzzy returns items matching q (case-insensitive subsequence), best first:
 // substring matches before scattered ones, then shorter, then alphabetical.
+// An item equal to q (case-sensitive) wins outright and is returned alone.
 func fuzzy(q string, items []string) []string {
+	if slices.Contains(items, q) {
+		return []string{q}
+	}
 	q = strings.ToLower(q)
 	type hit struct {
 		s      string

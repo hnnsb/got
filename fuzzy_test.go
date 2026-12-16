@@ -19,4 +19,12 @@ func TestFuzzy(t *testing.T) {
 	if len(fuzzy("zzz", items)) != 0 {
 		t.Fatal("expected no match")
 	}
+	// exact name (case-sensitive) wins over longer substring hits
+	dev := []string{"develop", "develop-x", "feature/develop", "Develop2"}
+	if got := fuzzy("develop", dev); !reflect.DeepEqual(got, []string{"develop"}) {
+		t.Fatalf("exact: got %v", got)
+	}
+	if got := fuzzy("Develop", dev); len(got) == 1 && got[0] == "Develop" {
+		t.Fatal("exact match must be case-sensitive")
+	}
 }

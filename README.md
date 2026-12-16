@@ -76,6 +76,7 @@ got switch 1234          # in a repo: branch matching "1234"
 got switch api/1234      # from root: branch matching "1234" in sub-repo "api"
 ```
 
+- An exact (case-sensitive) branch name switches directly, even if longer names also contain it. Type more characters to reach those.
 - One match switches directly. Several matches show a numbered list (Enter selects the first).
 - Substring matches win over scattered-character matches, which are only a fallback. Results are capped at the top 10.
 - `<repo>/` is treated as a sub-repo prefix only if that directory exists, so `feature/123` still works as a plain query.
