@@ -74,7 +74,10 @@ Fuzzy-switch branches. Searches local and `origin` branches (remote-only branche
 ```sh
 got switch 1234          # in a repo: branch matching "1234"
 got switch api/1234      # from root: branch matching "1234" in sub-repo "api"
+got switch -c my-branch  # create "my-branch" (git switch -c); also api/my-branch
 ```
+
+- `-c`/`--create` takes a literal name, no fuzzy search. It fails if the branch already exists.
 
 - An exact (case-sensitive) branch name switches directly, even if longer names also contain it. Type more characters to reach those.
 - One match switches directly. Several matches show a numbered list (Enter selects the first).

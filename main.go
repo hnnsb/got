@@ -11,11 +11,11 @@ var version = "dev"
 const usage = `got - multi-repo helper
 
 usage:
-  got pull [--default]        pull root repo and all sub-repos (--default also updates the default branch)
-  got status                  one line per repo: branch, changes, ahead/behind (no network)
-  got switch <query>          fuzzy switch branch in current repo
-  got switch <repo>/<query>   fuzzy switch branch in sub-repo
-  got version                 print version`
+  got pull [--default]                      pull root repo and all sub-repos (--default also updates the default branch)
+  got status                                one line per repo: branch, changes, ahead/behind (no network)
+  got switch [<option>] [<repo>/]<query>    fuzzy switch branch in current repo
+      --c, --create                           create branch and switch
+  got version                               print version`
 
 func main() {
 	if len(os.Args) < 2 {

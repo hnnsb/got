@@ -2,7 +2,9 @@ package main
 
 import (
 	"bufio"
+	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -12,20 +14,32 @@ import (
 const maxMatches = 10
 
 func runSwitch(args []string) error {
-	if len(args) != 1 {
-		return fmt.Errorf("usage: got switch [<repo>/]<query>")
+	const usage = "usage: got switch [-c|--create] [<repo>/]<query>"
+	fs := flag.NewFlagSet("switch", flag.ContinueOnError)
+	fs.SetOutput(io.Discard)
+	var create bool
+	fs.BoolVar(&create, "c", false, "")
+	fs.BoolVar(&create, "create", false, "")
+	if err := fs.Parse(args); err != nil || fs.NArg() != 1 {
+		return fmt.Errorf("%s", usage)
 	}
 	cwd, err := os.Getwd()
 	if err != nil {
 		return err
 	}
-	dir, query := cwd, args[0]
+	dir, query := cwd, fs.Arg(0)
 	// Branch names contain "/", so only treat the prefix as a repo if such a sub-repo exists.
 	if repo, rest, ok := strings.Cut(query, "/"); ok && isRepo(filepath.Join(cwd, repo)) {
 		dir, query = filepath.Join(cwd, repo), rest
 	}
 	if !isRepo(dir) {
 		return fmt.Errorf("%s is not a git repo; use got switch <repo>/<query>", dir)
+	}
+
+	if create { // literal name, no fuzzy search; git refuses if the branch exists
+		out, err := git(dir, "switch", "-c", query)
+		fmt.Println(out)
+		return err
 	}
 
 	refs, err := git(dir, "for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin")
